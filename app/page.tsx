@@ -952,7 +952,7 @@ export default function HomePage() {
                           Team projects · 2026
                         </p>
                         <h2 className={`${displayFont} text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.07em] text-[#20221F] dark:text-[#F2F3EE]`}>
-                          Real-World Contributions
+                        Contributions
                         </h2>
                         <p className="mt-4 max-w-[58ch] text-[15px] leading-7 text-[#62675F] sm:text-[17px] dark:text-[#A6ABA1]">
                          Contributing to real-world software projects by collaborating with student teams to build practical web solutions that support university events and their digital experiences.
@@ -1003,8 +1003,8 @@ export default function HomePage() {
                   <div className="w-full">
                     <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
                       <div className="mb-6 sm:mb-8" data-section-title>
-                        <p className={`${displayFont} mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#C2410C] dark:text-[#FF8A65]`}>Beyond the build</p>
-                        <h2 className={`${displayFont} text-[30px] leading-tight font-semibold tracking-[-0.055em] text-[#20221F] sm:text-[38px] dark:text-[#F2F3EE]`}>Activities &amp; Contributions</h2>
+                        {/* <p className={`${displayFont} mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#C2410C] dark:text-[#FF8A65]`}>Beyond the build</p> */}
+                        <h2 className={`${displayFont} text-[30px] leading-tight font-semibold tracking-[-0.055em] text-[#20221F] sm:text-[38px] dark:text-[#F2F3EE]`}>Community Involvement</h2>
                         <p className="mt-3 max-w-[56ch] text-[15px] leading-6 text-[#62675F] sm:text-[16px] dark:text-[#A6ABA1]">Working with student communities to bring events, technology, and ideas to life.</p>
                       </div>
                       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 xl:gap-4">
