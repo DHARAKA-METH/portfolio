@@ -356,18 +356,35 @@ export default function ProjectSectionPage() {
       {contentReady && (
         <main
           ref={pageRef}
-          className="mx-auto w-full max-w-[1120px] px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:w-[84%] sm:px-0 lg:w-[60%]"
+          className="mx-auto flex min-h-[100svh] w-full max-w-[1120px] flex-col px-5 pt-28 pb-16 sm:px-8"
         >
-          <section className="pt-10 pb-7 sm:pt-14 sm:pb-8">
-            <h1 className={`${displayFont} text-[30px] font-bold tracking-[-0.045em] text-[#20221F] sm:text-[38px] dark:text-[#F2F3EE]`}>
-              Projects
-            </h1>
-            <p className="mt-3 max-w-xl text-[14px] leading-6 text-[#62675F] sm:text-[15px] dark:text-[#A6ABA1]">
-              My work, my experiments, and my journey of continuous improvement.
-            </p>
+          <section className="flex flex-wrap items-end justify-between gap-4 pt-4 pb-6">
+            <div>
+              <h1 className="font-editorial text-[44px] leading-[1.02] font-normal text-white sm:text-[56px]">
+                Projects
+              </h1>
+              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/60 sm:text-[16px]">
+                My work, my experiments, and my journey of continuous improvement.
+              </p>
+            </div>
+            {projectCount > 0 && (
+              <nav aria-label="Project navigation" className="flex items-center gap-2 rounded-full border border-white/10 bg-[#141414] px-2.5 py-1.5">
+                <button type="button" onClick={() => selectProject(activeIndex - 1)} className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cae8bd]">
+                  <ArrowUp className="size-3.5 -rotate-90" aria-hidden="true" />
+                  Previous
+                </button>
+                <span className={`${monoFont} whitespace-nowrap px-1 text-[12px] tracking-[0.12em] text-white/60 tabular-nums`}>
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(projectCount).padStart(2, "0")}
+                </span>
+                <button type="button" onClick={() => selectProject(activeIndex + 1)} className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cae8bd]">
+                  Next
+                  <ArrowDown className="size-3.5 -rotate-90" aria-hidden="true" />
+                </button>
+              </nav>
+            )}
           </section>
 
-          <div ref={showcaseRef} className="relative scroll-mt-8 border-t border-[#E5E6E1] dark:border-[#282B26]">
+          <div ref={showcaseRef} className="relative flex-1 scroll-mt-24 border-t border-white/10">
             <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
               {projectCount > 0
                 ? `Project ${activeIndex + 1} of ${projectCount}: ${projects[activeIndex]?.title}`
@@ -379,23 +396,23 @@ export default function ProjectSectionPage() {
               const descriptionId = `${project.slug}-description`;
 
               return (
-              <article data-project-reveal className="min-w-0 scroll-mt-8 pt-5 pb-8 sm:pt-8 lg:pt-12" id={project.slug} key={project.slug}>
+              <article data-project-reveal className="refined-card mt-8 min-w-0 scroll-mt-24 p-6 sm:p-8" id={project.slug} key={project.slug}>
                 <div className="w-full">
-                  <p className={`${monoFont} text-[13px] text-[#62675F] dark:text-[#9EA594]`}>
+                  <p className={`${monoFont} text-[12px] text-white/45`}>
                     {project.period.join(" - ")}
                   </p>
-                  <h2 className={`${displayFont} mt-3 text-[24px] leading-[1.2] font-bold tracking-[-0.035em] text-balance text-[#292C28] sm:text-[30px] dark:text-[#E8EAE5]`}>
+                  <h2 className="font-editorial mt-2 text-[28px] leading-[1.15] font-normal text-balance text-white sm:text-[36px]">
                     {project.title}
                   </h2>
-                  <p className={`${displayFont} mt-2 text-[15px] text-[#62675F] dark:text-[#A6ABA1]`}>
+                  <p className="mt-2 text-[14px] font-medium text-white/60">
                     {project.role}
                   </p>
-                  <div className="mt-5 space-y-4 text-[15px] leading-7 text-[#62675F] sm:text-[16px] dark:text-[#A6ABA1]" id={descriptionId}>
+                  <div className="mt-5 space-y-4 text-[15px] leading-7 text-white/70 sm:text-[16px]" id={descriptionId}>
                     <p className={isDescriptionExpanded ? "" : "line-clamp-2"}>{project.description}</p>
                     {isDescriptionExpanded && project.details && <p>{project.details}</p>}
                     {isDescriptionExpanded && project.features && (
                       <p>
-                        <span className="font-semibold text-[#40443E] dark:text-[#C5C9C0]">Features: </span>
+                        <span className="font-medium text-white">Features: </span>
                         {project.features}
                       </p>
                     )}
@@ -404,7 +421,7 @@ export default function ProjectSectionPage() {
                   <button
                     aria-controls={descriptionId}
                     aria-expanded={isDescriptionExpanded}
-                    className={`${displayFont} mt-3 inline-flex cursor-pointer items-center gap-1 rounded-sm text-[14px] font-bold text-[#62675F] transition-colors hover:text-[#20221F] focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#A6ABA1] dark:hover:text-[#F2F3EE]`}
+                    className="mt-3 inline-flex cursor-pointer items-center gap-1 rounded-sm text-[14px] font-medium text-[#cae8bd] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cae8bd]"
                     type="button"
                     onClick={() => setExpandedProjectSlug(isDescriptionExpanded ? null : project.slug)}
                   >
@@ -415,23 +432,23 @@ export default function ProjectSectionPage() {
                     />
                   </button>
                   {isDescriptionExpanded && project.apiEndpoints && (
-                    <section className="mt-8" aria-labelledby={`${project.slug}-api-endpoints`}>
-                      <h3 id={`${project.slug}-api-endpoints`} className={`${displayFont} text-[18px] font-bold tracking-[-0.03em] text-[#292C28] dark:text-[#E8EAE5]`}>
+                    <section className="mt-8 border-t border-white/10 pt-6" aria-labelledby={`${project.slug}-api-endpoints`}>
+                      <h3 id={`${project.slug}-api-endpoints`} className="font-editorial text-[22px] font-normal text-white">
                         API Endpoints
                       </h3>
-                      <p className="mt-2 text-[14px] leading-6 text-[#62675F] dark:text-[#A6ABA1]">
+                      <p className="mt-1.5 text-[14px] leading-6 text-white/55">
                         Paths below are relative to their respective routers.
                       </p>
-                      <div className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+                      <div className="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
                         {project.apiEndpoints.map((section) => (
                           <div key={section.title}>
-                            <h4 className={`${displayFont} text-[14px] font-semibold text-[#40443E] dark:text-[#C5C9C0]`}>
+                            <h4 className="text-[14px] font-medium text-white/90">
                               {section.title}
                             </h4>
-                            <ul className="mt-1 space-y-1">
+                            <ul className="mt-1.5 space-y-1.5">
                               {section.endpoints.map((endpoint, index) => (
-                                <li className="text-[13px] leading-5 text-[#62675F] dark:text-[#A6ABA1]" key={`${endpoint.method}-${endpoint.path}-${index}`}>
-                                  <code className={`${monoFont} mr-1.5 rounded bg-[#ECEEE6] px-1.5 py-0.5 text-[12px] font-semibold text-[#40443E] dark:bg-[#20251B] dark:text-[#D7DBD2]`}>
+                                <li className="text-[13px] leading-5 text-white/60" key={`${endpoint.method}-${endpoint.path}-${index}`}>
+                                  <code className={`${monoFont} mr-1.5 rounded bg-[#1c1c1c] px-1.5 py-0.5 text-[12px] font-medium text-[#cae8bd]`}>
                                     {endpoint.method} {endpoint.path}
                                   </code>
                                   {endpoint.description}
@@ -444,63 +461,63 @@ export default function ProjectSectionPage() {
                     </section>
                   )}
                   {isDescriptionExpanded && project.fileStructure && (
-                    <section className="mt-8" aria-labelledby={`${project.slug}-file-structure`}>
-                      <h3 id={`${project.slug}-file-structure`} className={`${displayFont} text-[18px] font-bold tracking-[-0.03em] text-[#292C28] dark:text-[#E8EAE5]`}>
+                    <section className="mt-8 border-t border-white/10 pt-6" aria-labelledby={`${project.slug}-file-structure`}>
+                      <h3 id={`${project.slug}-file-structure`} className="font-editorial text-[22px] font-normal text-white">
                         Project Structure
                       </h3>
-                      <p className="mt-2 text-[14px] leading-6 text-[#62675F] dark:text-[#A6ABA1]">
+                      <p className="mt-1.5 text-[14px] leading-6 text-white/55">
                         Tracked source files and directories in the repository.
                       </p>
-                      <div className="mt-4 overflow-x-auto rounded-xl bg-[#ECEEE6] p-4 dark:bg-[#171A15] sm:p-5">
-                        <pre className={`${monoFont} min-w-max text-[12px] leading-5 text-[#40443E] sm:text-[13px] dark:text-[#C5C9C0]`}>
+                      <div className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-[#0d0d0d] p-4 sm:p-5">
+                        <pre className={`${monoFont} min-w-max text-[12px] leading-5 text-white/75 sm:text-[13px]`}>
                           <code>{project.fileStructure}</code>
                         </pre>
                       </div>
                     </section>
                   )}
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-6 flex flex-wrap gap-2">
                     {project.technologies.map((technology) => {
                       const TechnologyIcon = technologyIcons[technology as keyof typeof technologyIcons];
                       const iconColor = technologyIconColors[technology as keyof typeof technologyIconColors];
 
                       return (
-                        <span className={`${monoFont} inline-flex items-center gap-1.5 rounded-lg border border-[#D8DAD4] bg-[#F5F6F1] px-2.5 py-1.5 text-[12px] text-[#40443E] dark:border-[#363932] dark:bg-[#171A15] dark:text-[#C5C9C0]`} key={technology}>
-                          {TechnologyIcon && <TechnologyIcon className={`size-4 shrink-0 ${iconColor}`} aria-hidden="true" />}
+                        <span className={`${monoFont} inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#1c1c1c] px-2.5 py-1.5 text-[12px] text-white/80`} key={technology}>
+                          {TechnologyIcon && <TechnologyIcon className={`size-3.5 shrink-0 ${iconColor}`} aria-hidden="true" />}
                           {technology}
                         </span>
                       );
                     })}
                   </div>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <a className={`${displayFont} inline-flex min-h-11 items-center gap-2 rounded-md text-[14px] font-medium text-[#62675F] underline-offset-4 transition-colors hover:text-[#20221F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#A6ABA1] dark:hover:text-[#F2F3EE]`} href={project.url} target="_blank" rel="noreferrer">
+                    <a className="refined-btn-sage inline-flex min-h-11 items-center gap-2 px-5 text-[14px] font-medium" href={project.url} target="_blank" rel="noreferrer">
                       {project.linkLabel}
-                      <ArrowUpRight className="size-3.5 stroke-[1.75]" />
+                      <ArrowUpRight className="size-4 stroke-[1.75]" />
                     </a>
                     {"demoUrl" in project && project.demoUrl && (
-                      <a className={`${displayFont} inline-flex min-h-11 items-center gap-2 rounded-md text-[14px] font-medium text-[#62675F] underline-offset-4 transition-colors hover:text-[#20221F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#A6ABA1] dark:hover:text-[#F2F3EE]`} href={project.demoUrl} target="_blank" rel="noreferrer">
-                        <SiYoutube className="size-3.5" />
+                      <a className="refined-btn-dark inline-flex min-h-11 items-center gap-2 px-5 text-[14px] font-medium text-white/85" href={project.demoUrl} target="_blank" rel="noreferrer">
+                        <SiYoutube className="size-4" />
                         Demo video
-                        <ArrowUpRight className="size-3.5 stroke-[1.75]" />
+                        <ArrowUpRight className="size-4 stroke-[1.75]" />
                       </a>
                     )}
                   </div>
                 </div>
 
                 {project.extraImageUrls.length > 0 && (
-                  <section className="mt-10 lg:mt-14">
-                    <h3 className={`${displayFont} mb-5 text-[18px] font-bold tracking-[-0.03em] text-[#292C28] dark:text-[#E8EAE5]`}>
+                  <section className="mt-10 border-t border-white/10 pt-8">
+                    <h3 className="font-editorial mb-5 text-[22px] font-normal text-white">
                       Architecture &amp; supporting visuals
                     </h3>
-                    <div data-project-gallery className="mx-auto grid max-w-[860px] grid-cols-1 gap-5 lg:relative lg:left-1/2 lg:w-[min(100vw-4rem,960px)] lg:max-w-none lg:-translate-x-1/2">
+                    <div data-project-gallery className="grid grid-cols-1 gap-5">
                       {project.extraImageUrls.map((imageUrl, index) => {
                         const imageRevealed = revealedImageUrls.has(imageUrl);
                         const isWideDiagram = imageUrl.includes("TraceUsage_Architecture");
 
                         return (
-                          <div data-project-image data-image-url={imageUrl} className="group rounded-2xl" key={`${imageUrl}-${index}`}>
-                            <div className={`relative w-full overflow-hidden rounded-2xl ${isWideDiagram ? "aspect-[8/3]" : "aspect-[4/3]"}`}>
-                              <div className={`absolute inset-0 bg-[#E5E6E1] transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none dark:bg-[#282B26] ${imageRevealed ? "opacity-0" : "animate-pulse"}`} aria-hidden="true" />
-                              <Image className={`object-contain object-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${imageRevealed ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"} group-hover:scale-[1.01] motion-reduce:group-hover:scale-100`} src={imageUrl} alt={`${project.title} supporting visual ${index + 1}`} fill sizes="(min-width: 1024px) 960px, 100vw" style={prefersReducedMotion ? undefined : { transitionDelay: `${index * 60}ms` }} onLoad={() => markImageLoaded(imageUrl)} onError={() => markImageLoaded(imageUrl)} />
+                          <div data-project-image data-image-url={imageUrl} className="group rounded-2xl border border-white/10 bg-[#0d0d0d] p-2" key={`${imageUrl}-${index}`}>
+                            <div className={`relative w-full overflow-hidden rounded-xl ${isWideDiagram ? "aspect-[8/3]" : "aspect-[4/3]"}`}>
+                              <div className={`absolute inset-0 bg-[#1c1c1c] transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none ${imageRevealed ? "opacity-0" : "animate-pulse"}`} aria-hidden="true" />
+                              <Image className={`object-contain object-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${imageRevealed ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"} group-hover:scale-[1.01] motion-reduce:group-hover:scale-100`} src={imageUrl} alt={`${project.title} supporting visual ${index + 1}`} fill sizes="(min-width: 840px) 780px, 100vw" style={prefersReducedMotion ? undefined : { transitionDelay: `${index * 60}ms` }} onLoad={() => markImageLoaded(imageUrl)} onError={() => markImageLoaded(imageUrl)} />
                             </div>
                           </div>
                         );
@@ -515,10 +532,10 @@ export default function ProjectSectionPage() {
                       const imageRevealed = revealedImageUrls.has(imageUrl);
 
                       return (
-                        <div data-project-image data-image-url={imageUrl} className="group rounded-2xl border border-[#DFE2D9] bg-[#F2F2EC] p-2 transition-colors hover:border-[#AAB2A0] dark:border-[#2C3326] dark:bg-[#181A17] dark:hover:border-[#505B44] sm:p-3" key={imageUrl}>
+                        <div data-project-image data-image-url={imageUrl} className="group rounded-2xl border border-white/10 bg-[#0d0d0d] p-2 transition-colors hover:border-white/20 sm:p-3" key={imageUrl}>
                           <div className={`relative w-full overflow-hidden rounded-xl ${project.screenType === "mobile" ? "aspect-[9/19]" : "aspect-[4/3]"}`}>
-                            <div className={`absolute inset-0 bg-[#E5E6E1] transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none dark:bg-[#282B26] ${imageRevealed ? "opacity-0" : "animate-pulse"}`} aria-hidden="true" />
-                            <Image className={`object-contain object-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${imageRevealed ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"} group-hover:scale-[1.01] motion-reduce:group-hover:scale-100`} src={imageUrl} alt={`${project.title} screenshot ${index + 1}`} fill sizes={project.imageUrls.length === 4 ? "(min-width: 1024px) 260px, 50vw" : "(min-width: 1024px) 520px, 100vw"} style={prefersReducedMotion ? undefined : { transitionDelay: `${index * 60}ms` }} onLoad={() => markImageLoaded(imageUrl)} onError={() => markImageLoaded(imageUrl)} />
+                            <div className={`absolute inset-0 bg-[#1c1c1c] transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none ${imageRevealed ? "opacity-0" : "animate-pulse"}`} aria-hidden="true" />
+                            <Image className={`object-contain object-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${imageRevealed ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"} group-hover:scale-[1.01] motion-reduce:group-hover:scale-100`} src={imageUrl} alt={`${project.title} screenshot ${index + 1}`} fill sizes={project.imageUrls.length === 4 ? "(min-width: 840px) 190px, 50vw" : "(min-width: 840px) 380px, 100vw"} style={prefersReducedMotion ? undefined : { transitionDelay: `${index * 60}ms` }} onLoad={() => markImageLoaded(imageUrl)} onError={() => markImageLoaded(imageUrl)} />
                           </div>
                         </div>
                       );
@@ -531,17 +548,17 @@ export default function ProjectSectionPage() {
             })}
 
             {projectCount > 0 && (
-              <nav aria-label="Project navigation" className="flex items-center justify-between gap-3 border-t border-[#E5E6E1] pt-5 lg:fixed lg:top-1/2 lg:left-[calc(80%+1.5rem)] lg:z-20 lg:w-24 lg:-translate-y-1/2 lg:flex-col lg:gap-5 lg:border-0 lg:pt-0 dark:border-[#282B26]">
-                <button type="button" onClick={() => selectProject(activeIndex - 1)} className="group flex min-h-14 min-w-16 flex-col items-center justify-center gap-2 rounded-xl px-3 py-2 text-[12px] text-[#62675F] transition-colors hover:bg-[#ECEEE6] hover:text-[#20221F] focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#A6ABA1] dark:hover:bg-[#20251B] dark:hover:text-[#F2F3EE]">
-                  <ArrowUp className="size-5" aria-hidden="true" />
+              <nav aria-label="Project navigation" className="mt-8 flex items-center justify-between gap-3 rounded-full border border-white/10 bg-[#141414] px-3 py-2">
+                <button type="button" onClick={() => selectProject(activeIndex - 1)} className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cae8bd]">
+                  <ArrowUp className="size-4 -rotate-90" aria-hidden="true" />
                   Previous
                 </button>
-                <span className={`${monoFont} whitespace-nowrap text-[12px] tracking-[0.12em] text-[#62675F] tabular-nums dark:text-[#A6ABA1]`}>
+                <span className={`${monoFont} whitespace-nowrap text-[12px] tracking-[0.12em] text-white/60 tabular-nums`}>
                   {String(activeIndex + 1).padStart(2, "0")} / {String(projectCount).padStart(2, "0")}
                 </span>
-                <button type="button" onClick={() => selectProject(activeIndex + 1)} className="group flex min-h-14 min-w-16 flex-col items-center justify-center gap-2 rounded-xl px-3 py-2 text-[12px] text-[#62675F] transition-colors hover:bg-[#ECEEE6] hover:text-[#20221F] focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#A6ABA1] dark:hover:bg-[#20251B] dark:hover:text-[#F2F3EE]">
+                <button type="button" onClick={() => selectProject(activeIndex + 1)} className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cae8bd]">
                   Next
-                  <ArrowDown className="size-5" aria-hidden="true" />
+                  <ArrowDown className="size-4 -rotate-90" aria-hidden="true" />
                 </button>
               </nav>
             )}

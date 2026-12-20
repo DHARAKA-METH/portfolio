@@ -17,16 +17,15 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     let frame = 0;
 
     const resolveTheme = (): Theme => {
       const savedTheme = window.localStorage.getItem(themeStorageKey);
       if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
-      return mediaQuery.matches ? "dark" : "light";
+      return "dark";
     };
 
     const syncTheme = () => {
@@ -36,21 +35,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       frame = window.requestAnimationFrame(() => setThemeState(nextTheme));
     };
 
-    const handleSystemThemeChange = () => {
-      if (!window.localStorage.getItem(themeStorageKey)) syncTheme();
-    };
-
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === themeStorageKey) syncTheme();
     };
 
     syncTheme();
-    mediaQuery.addEventListener("change", handleSystemThemeChange);
     window.addEventListener("storage", handleStorageChange);
 
     return () => {
       window.cancelAnimationFrame(frame);
-      mediaQuery.removeEventListener("change", handleSystemThemeChange);
       window.removeEventListener("storage", handleStorageChange);
     };
   }, []);

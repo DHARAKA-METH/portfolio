@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Halant } from "next/font/google";
 import { SiteNavigation } from "@/components/layout/site-navigation";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/data/site";
 import "./globals.css";
+
+const halant = Halant({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-halant",
+});
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -112,12 +120,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${geistSans.variable} ${geistMono.variable}`}
+      className={`dark h-full antialiased ${halant.variable} ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-[#FAFAF7] transition-colors duration-300 dark:bg-[#10110F]">
+      <body className="flex min-h-full flex-col bg-[#000000] text-white transition-colors duration-300 selection:bg-[#cae8bd]/25 selection:text-[#cae8bd]">
         <JsonLd data={structuredData} />
         <ThemeProvider>
+          <SmoothScroll />
           <SiteNavigation />
           {children}
         </ThemeProvider>

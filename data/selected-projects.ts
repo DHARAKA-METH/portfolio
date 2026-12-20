@@ -51,16 +51,4 @@ export const selectedProjects: SelectedProject[] = [
     mark: "KZ",
     accent: "from-[#315B7D] to-[#5188A9]",
   },
-  {
-    slug: "rescuepaws",
-    title: "RescuePaws - Stray Dog Management System",
-    period: ["Mar 2026", "Apr 2026"],
-    role: "Developer",
-    description:
-      "A platform for reporting stray dogs and coordinating rescues.",
-    technologies: ["Spring Boot", "Next.js", "Spring Cloud Gateway", "JWT", "MySQL", "Docker", "NGINX"],
-    image: "/images/rescuepaws-architecture-adjusted-1920x1440.png",
-    mark: "RP",
-    accent: "from-[#185E5B] to-[#2C8580]",
-  },
 ];

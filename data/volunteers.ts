@@ -1,6 +1,6 @@
 export const volunteerExperiences = [
   {
-    name: "ICTS - Information and Communication Technology Society",
+    name: "ICTS - Information and Communication Technology Society (University of Sri Jayewardenepura)",
     experiences: [
       {
         period: ["Sep 2026", "Present"],
@@ -18,7 +18,7 @@ export const volunteerExperiences = [
     ],
   },
   {
-    name: "Career Skills Development Society",
+    name: "Career Skills Development Society - University of Sri Jayewardenepura",
     award: "Member of the Month for August 2026",
     experiences: [
       {
