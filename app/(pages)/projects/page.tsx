@@ -176,10 +176,18 @@ export default function ProjectSectionPage() {
     setActiveIndex(nextIndex);
     window.history.pushState(null, "", `#${encodeURIComponent(projects[nextIndex].slug)}`);
 
-    if (showcaseRef.current && showcaseRef.current.getBoundingClientRect().top < 0) {
-      showcaseRef.current.scrollIntoView({
+    const lenis = (
+      window as Window & {
+        __lenis?: { scrollTo: (target: number, opts?: { immediate?: boolean }) => void };
+      }
+    ).__lenis;
+
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: Boolean(prefersReducedMotion) });
+    } else {
+      window.scrollTo({
+        top: 0,
         behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
       });
     }
   };
@@ -503,6 +511,23 @@ export default function ProjectSectionPage() {
                   </div>
                 </div>
 
+                {project.imageUrls.length > 0 && (
+                  <div data-project-gallery className={`mt-8 grid gap-4 sm:gap-5 ${project.screenType === "mobile" ? project.imageUrls.length === 4 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
+                    {project.imageUrls.map((imageUrl, index) => {
+                      const imageRevealed = revealedImageUrls.has(imageUrl);
+
+                      return (
+                        <div data-project-image data-image-url={imageUrl} className="group rounded-2xl border border-white/10 bg-[#0d0d0d] p-2 transition-colors hover:border-white/20 sm:p-3" key={imageUrl}>
+                          <div className={`relative w-full overflow-hidden rounded-xl ${project.screenType === "mobile" ? "aspect-[9/19]" : "aspect-[4/3]"}`}>
+                            <div className={`absolute inset-0 bg-[#1c1c1c] transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none ${imageRevealed ? "opacity-0" : "animate-pulse"}`} aria-hidden="true" />
+                            <Image className={`object-contain object-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${imageRevealed ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"} group-hover:scale-[1.01] motion-reduce:group-hover:scale-100`} src={imageUrl} alt={`${project.title} screenshot ${index + 1}`} fill sizes={project.imageUrls.length === 4 ? "(min-width: 840px) 190px, 50vw" : "(min-width: 840px) 380px, 100vw"} style={prefersReducedMotion ? undefined : { transitionDelay: `${index * 60}ms` }} onLoad={() => markImageLoaded(imageUrl)} onError={() => markImageLoaded(imageUrl)} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
                 {project.extraImageUrls.length > 0 && (
                   <section className="mt-10 border-t border-white/10 pt-8">
                     <h3 className="font-editorial mb-5 text-[22px] font-normal text-white">
@@ -524,23 +549,6 @@ export default function ProjectSectionPage() {
                       })}
                     </div>
                   </section>
-                )}
-
-                {project.imageUrls.length > 0 && (
-                  <div data-project-gallery className={`mt-7 grid gap-4 sm:gap-5 ${project.screenType === "mobile" ? project.imageUrls.length === 4 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
-                    {project.imageUrls.map((imageUrl, index) => {
-                      const imageRevealed = revealedImageUrls.has(imageUrl);
-
-                      return (
-                        <div data-project-image data-image-url={imageUrl} className="group rounded-2xl border border-white/10 bg-[#0d0d0d] p-2 transition-colors hover:border-white/20 sm:p-3" key={imageUrl}>
-                          <div className={`relative w-full overflow-hidden rounded-xl ${project.screenType === "mobile" ? "aspect-[9/19]" : "aspect-[4/3]"}`}>
-                            <div className={`absolute inset-0 bg-[#1c1c1c] transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none ${imageRevealed ? "opacity-0" : "animate-pulse"}`} aria-hidden="true" />
-                            <Image className={`object-contain object-center transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${imageRevealed ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"} group-hover:scale-[1.01] motion-reduce:group-hover:scale-100`} src={imageUrl} alt={`${project.title} screenshot ${index + 1}`} fill sizes={project.imageUrls.length === 4 ? "(min-width: 840px) 190px, 50vw" : "(min-width: 840px) 380px, 100vw"} style={prefersReducedMotion ? undefined : { transitionDelay: `${index * 60}ms` }} onLoad={() => markImageLoaded(imageUrl)} onError={() => markImageLoaded(imageUrl)} />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
                 )}
 
               </article>

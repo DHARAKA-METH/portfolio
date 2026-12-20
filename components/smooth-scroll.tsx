@@ -20,27 +20,40 @@ export function SmoothScroll() {
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.1,
       smoothWheel: true,
       touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    const update = (time: number) => {
+      lenis.raf(time * 1000);
     };
 
-    rafId = window.requestAnimationFrame(raf);
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    let resizeRaf = 0;
+    const resizeObserver = new ResizeObserver(() => {
+      window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      });
+    });
+    resizeObserver.observe(document.body);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(resizeRaf);
+      resizeObserver.disconnect();
+      gsap.ticker.remove(update);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;
+      delete (window as Window & { __lenis?: Lenis }).__lenis;
     };
   }, []);
 
@@ -48,6 +61,7 @@ export function SmoothScroll() {
     if (!window.location.hash) {
       lenisRef.current?.scrollTo(0, { immediate: true });
     }
+    lenisRef.current?.resize();
     ScrollTrigger.refresh();
   }, [pathname]);
 

@@ -262,15 +262,15 @@ export default function HomePage() {
         >
           <div className="grid w-full items-center gap-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-16">
             {/* Left on desktop / After description on mobile: Portrait with Refined Vertical Fade Mask */}
-            <div className="refined-portrait-mask relative order-2 mx-auto h-[280px] w-[220px] overflow-hidden rounded-t-[28px] border-x border-t border-white/10 bg-[#141414] sm:h-[340px] sm:w-[260px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-[380px]">
+            <div className="refined-portrait-mask relative order-2 mx-auto h-[280px] w-[220px] overflow-hidden rounded-t-[28px] bg-black sm:h-[340px] sm:w-[260px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-[380px]">
               <Image
                 className="object-cover object-[center_18%]"
                 src="/images/portrait.png"
                 alt="Dharaka Meth wearing a black and orange polo shirt"
                 fill
+                quality={100}
                 sizes="(min-width: 1024px) 380px, (min-width: 640px) 260px, 220px"
                 priority
-                unoptimized
               />
             </div>
 
