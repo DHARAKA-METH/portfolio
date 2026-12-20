@@ -28,6 +28,26 @@ export const selectedProjects: SelectedProject[] = [
     accent: "from-[#4338CA] to-[#2563EB]",
   },
   {
+    slug: "expiringshare",
+    title: "ExpiringShare - Serverless File Sharing Platform",
+    period: ["2026", "Present"],
+    role: "Full-Stack Developer",
+    description:
+      "A secure serverless file-sharing app with presigned S3 URLs, link expiration, and download limits.",
+    technologies: [
+      "Next.js",
+      "AWS Lambda",
+      "Amazon S3",
+      "Amazon DynamoDB",
+      "Amazon Cognito",
+      "Amazon EventBridge",
+      "Amazon CloudWatch",
+    ],
+    image: "https://res.cloudinary.com/dgpiqnweu/image/upload/v1797776778/exoir_01.webp",
+    mark: "ES",
+    accent: "from-[#0F766E] to-[#14B8A6]",
+  },
+  {
     slug: "mindspace",
     title: "MindSpace - Student Wellness Application",
     period: ["Jul 2026", "Aug 2026"],

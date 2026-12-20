@@ -25,6 +25,107 @@ export const projects = [
     linkLabel: "View on GitHub",
   },
   {
+    slug: "expiringshare",
+    title: "ExpiringShare - Serverless File Sharing Platform",
+    period: ["2026", "Present"],
+    role: "Full-Stack Developer",
+    screenType: "desktop",
+    description:
+      "ExpiringShare is a secure, serverless file-sharing application that allows authenticated users to upload files and generate temporary shareable links with configurable expiration times and maximum download counts.",
+    details:
+      "Files are uploaded directly to Amazon S3 using presigned URLs, while Amazon DynamoDB stores share metadata, ownership, expiration details, and download counts. Recipients can download files without creating an account, and expired files are automatically removed through scheduled AWS Lambda cleanup.",
+    features:
+      "File upload · Secure share URL generation · Download count limits · Link expiration time · Owner file dashboard · Automatic expired-file cleanup",
+    mark: "ES",
+    accent: "from-[#0F766E] to-[#14B8A6]",
+    imageUrls: [
+      "https://res.cloudinary.com/dgpiqnweu/image/upload/v1797776778/exoir_01.webp",
+      "https://res.cloudinary.com/dgpiqnweu/image/upload/v1797776779/exp02.webp",
+    ],
+    extraImageUrls: [],
+    technologies: [
+      "Next.js",
+      "Tailwind CSS",
+      "Node.js",
+      "JavaScript",
+      "AWS Lambda",
+      "Amazon Cognito",
+      "Amazon S3",
+      "Amazon DynamoDB",
+      "Amazon EventBridge",
+      "Amazon CloudWatch",
+      "REST APIs",
+      "Authentication",
+      "Database Design",
+    ],
+    apiEndpoints: [
+      {
+        title: "Lambda Functions & Endpoints",
+        endpoints: [
+          {
+            method: "POST",
+            path: "/uploads",
+            description: "Validates request, saves PENDING share, and creates presigned S3 upload URL",
+          },
+          {
+            method: "POST",
+            path: "/uploads/{shareId}/complete",
+            description: "Verifies ownership and S3 object, then changes share to ACTIVE",
+          },
+          {
+            method: "POST",
+            path: "/shares/{shareId}/download",
+            description: "Validates expiration/download limits and creates presigned S3 download URL",
+          },
+          {
+            method: "GET",
+            path: "/shares/mine",
+            description: "Queries OwnerIndex and returns the logged-in user's shares",
+          },
+          {
+            method: "GET",
+            path: "/hello",
+            description: "Public health/test endpoint",
+          },
+          {
+            method: "CRON",
+            path: "EventBridge (hourly)",
+            description: "Deletes expired S3 objects and DynamoDB metadata",
+          },
+        ],
+      },
+    ],
+    fileStructure: `ExpiringShare/
+├── backend/
+│   ├── src/functions/
+│   │   ├── createUploadUrl.js
+│   │   ├── completeUpload.js
+│   │   ├── downloadShare.js
+│   │   ├── listMyShares.js
+│   │   ├── cleanupExpiredFiles.js
+│   │   └── helloWorld.js
+│   ├── src/repositories/shareRepository.js
+│   ├── src/utils/auth.js
+│   ├── template.yaml
+│   ├── samconfig.toml
+│   └── s3-cors.json
+├── frontend/
+│   ├── src/app/
+│   │   ├── login/
+│   │   ├── signup/
+│   │   ├── confirm/
+│   │   ├── dashboard/
+│   │   ├── upload/
+│   │   └── s/[shareId]/
+│   ├── src/components/
+│   ├── src/lib/
+│   ├── postcss.config.mjs
+│   └── package.json
+└── README.md`,
+    url: "https://github.com/DHARAKA-METH/ExpiringShare",
+    linkLabel: "View on GitHub",
+  },
+  {
     slug: "mindspace",
     title: "MindSpace - Student Wellness Application",
     period: ["Jul 2026", "Aug 2026"],

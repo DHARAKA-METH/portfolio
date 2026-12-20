@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
+  Activity,
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
@@ -10,9 +11,11 @@ import {
   Boxes,
   Braces,
   ChevronDown,
+  Clock,
   Cpu,
   Database,
   DatabaseBackup,
+  HardDrive,
   KeyRound,
   LockKeyhole,
   MapPin,
@@ -22,6 +25,7 @@ import {
   TableProperties,
   Users,
   Waypoints,
+  Zap,
 } from "lucide-react";
 import {
   SiCloudinary,
@@ -99,6 +103,12 @@ const technologyIcons = {
   Upstash: SiUpstash,
   "C#": SiSharp,
   SQL: TableProperties,
+  "AWS Lambda": Zap,
+  "Amazon S3": HardDrive,
+  "Amazon DynamoDB": Database,
+  "Amazon Cognito": ShieldCheck,
+  "Amazon EventBridge": Clock,
+  "Amazon CloudWatch": Activity,
 } as const;
 
 const technologyIconColors: Record<keyof typeof technologyIcons, string> = {
@@ -139,6 +149,12 @@ const technologyIconColors: Record<keyof typeof technologyIcons, string> = {
   Upstash: "text-[#00A67E]",
   "C#": "text-[#512BD4]",
   SQL: "text-[#2563EB]",
+  "AWS Lambda": "text-[#FF9900]",
+  "Amazon S3": "text-[#569A31]",
+  "Amazon DynamoDB": "text-[#4053D6]",
+  "Amazon Cognito": "text-[#DD344C]",
+  "Amazon EventBridge": "text-[#FF4F8B]",
+  "Amazon CloudWatch": "text-[#FF4F8B]",
 };
 
 export default function ProjectSectionPage() {

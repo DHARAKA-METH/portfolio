@@ -7,6 +7,7 @@ export type RealWorldContribution = {
   website: string;
   domain: string;
   image?: string;
+  logo?: string;
 };
 
 export const realWorldContributions: RealWorldContribution[] = [
@@ -19,6 +20,7 @@ export const realWorldContributions: RealWorldContribution[] = [
     website: "https://jesa.lk/",
     domain: "jesa.lk",
     image: "/mainPage/J’pura Employability Skills Awards.png",
+    logo: "/logos/jesa-logo.png",
   },
   {
     id: "touch-the-peak",
@@ -29,5 +31,6 @@ export const realWorldContributions: RealWorldContribution[] = [
     website: "https://touchthepeak.com/",
     domain: "touchthepeak.com",
     image: "/mainPage/touch_the_peak_.png",
+    logo: "/logos/logo-ttp.webp",
   },
 ];

@@ -1,6 +1,7 @@
 export const volunteerExperiences = [
   {
     name: "ICTS - Information and Communication Technology Society (University of Sri Jayewardenepura)",
+    logo: "/logos/icts.jpg",
     experiences: [
       {
         period: ["Sep 2026", "Present"],
@@ -19,6 +20,7 @@ export const volunteerExperiences = [
   },
   {
     name: "Career Skills Development Society - University of Sri Jayewardenepura",
+    logo: "/logos/csds.png",
     award: "Member of the Month for August 2026",
     experiences: [
       {
@@ -41,6 +43,7 @@ export const volunteerExperiences = [
   },
   {
     name: "IEEE CS Student Branch Chapter - University of Sri Jayewardenepura",
+    logo: "/logos/ieee.jfif",
     experiences: [
       {
         period: ["Dec 2025", "Apr 2026"],

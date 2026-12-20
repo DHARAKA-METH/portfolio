@@ -7,20 +7,27 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Boxes,
   Check,
+  Clock,
   Cloud,
   Copy,
   Database,
   Download,
+  HardDrive,
   Image as ImageIcon,
   KeyRound,
   Mail,
   Plus,
+  ShieldCheck,
   Terminal,
   Waypoints,
+  Zap,
 } from "lucide-react";
 import { FaJava, FaLinkedin } from "react-icons/fa6";
 import {
@@ -84,6 +91,12 @@ const techChipIcons: Record<string, ReactNode> = {
   "Tailwind CSS": <SiTailwindcss className="size-3.5 text-[#06B6D4]" aria-hidden="true" />,
   "React Native": <SiReact className="size-3.5 text-[#61DAFB]" aria-hidden="true" />,
   Flutter: <SiFlutter className="size-3.5 text-[#02569B]" aria-hidden="true" />,
+  "AWS Lambda": <Zap className="size-3.5 text-[#FF9900]" aria-hidden="true" />,
+  "Amazon S3": <HardDrive className="size-3.5 text-[#569A31]" aria-hidden="true" />,
+  "Amazon DynamoDB": <Database className="size-3.5 text-[#4053D6]" aria-hidden="true" />,
+  "Amazon Cognito": <ShieldCheck className="size-3.5 text-[#DD344C]" aria-hidden="true" />,
+  "Amazon EventBridge": <Clock className="size-3.5 text-[#FF4F8B]" aria-hidden="true" />,
+  "Amazon CloudWatch": <Activity className="size-3.5 text-[#FF4F8B]" aria-hidden="true" />,
 };
 
 const roleItems = [
@@ -165,6 +178,17 @@ export default function HomePage() {
   const [showLoader, setShowLoader] = useState(true);
   const [emailCopied, setEmailCopied] = useState(false);
   const pageRef = useRef<HTMLElement>(null);
+  const projectsSliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollProjects = (direction: -1 | 1) => {
+    const container = projectsSliderRef.current;
+    if (!container) return;
+    const step = Math.min(420, container.clientWidth * 0.85);
+    container.scrollBy({
+      left: direction * step,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  };
 
   const copyEmail = async () => {
     await navigator.clipboard.writeText("deshandm699@gmail.com");
@@ -435,14 +459,36 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mb-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => scrollProjects(-1)}
+                aria-label="Previous projects"
+                className={`${focusRing} grid size-10 cursor-pointer place-items-center rounded-full border border-white/15 bg-[#141414] text-white/75 transition-colors hover:border-[#cae8bd]/50 hover:text-[#cae8bd]`}
+              >
+                <ArrowLeft className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollProjects(1)}
+                aria-label="Next projects"
+                className={`${focusRing} grid size-10 cursor-pointer place-items-center rounded-full border border-white/15 bg-[#141414] text-white/75 transition-colors hover:border-[#cae8bd]/50 hover:text-[#cae8bd]`}
+              >
+                <ArrowRight className="size-4" />
+              </button>
+            </div>
+
+            <div
+              ref={projectsSliderRef}
+              className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {selectedProjects.map((project, index) => {
                 const projectName = project.title.split(" - ")[0];
 
                 return (
                   <article
                     data-scroll-card
-                    className="refined-card group flex min-h-[480px] flex-col justify-between p-6 sm:min-h-[520px] sm:p-7"
+                    className="refined-card group flex min-h-[480px] w-[80vw] shrink-0 snap-start flex-col justify-between p-6 sm:min-h-[520px] sm:w-[320px] sm:p-7 lg:w-[356px]"
                     id={`project-${project.slug}`}
                     key={project.slug}
                   >
@@ -565,9 +611,22 @@ export default function HomePage() {
                       <p className="mt-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-white/55">
                         {contribution.role}
                       </p>
-                      <h3 className="font-editorial mt-2 text-[32px] leading-[1.1] font-normal text-white sm:text-[40px]">
-                        {contribution.title}
-                      </h3>
+                      <div className="mt-2 flex items-center gap-3">
+                        {contribution.logo && (
+                          <div className="relative size-9 shrink-0 overflow-hidden rounded-lg border border-white/15 bg-white/5">
+                            <Image
+                              src={contribution.logo}
+                              alt={`${contribution.title} logo`}
+                              fill
+                              sizes="36px"
+                              className="object-cover"
+                            />
+                          </div>
+                        )}
+                        <h3 className="font-editorial text-[32px] leading-[1.1] font-normal text-white sm:text-[40px]">
+                          {contribution.title}
+                        </h3>
+                      </div>
                       <p className="mt-3.5 max-w-[46ch] text-[15px] leading-relaxed text-white/65 sm:text-[16px]">
                         {contribution.description}
                       </p>
@@ -637,9 +696,22 @@ export default function HomePage() {
                   key={organization.name}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3 className="font-editorial max-w-[34ch] text-[22px] leading-[1.2] font-normal text-white sm:text-[26px]">
-                      {organization.name}
-                    </h3>
+                    <div className="flex items-center gap-3.5">
+                      {organization.logo && (
+                        <div className="relative size-10 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/5">
+                          <Image
+                            src={organization.logo}
+                            alt={`${organization.name} logo`}
+                            fill
+                            sizes="40px"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <h3 className="font-editorial max-w-[34ch] text-[22px] leading-[1.2] font-normal text-white sm:text-[26px]">
+                        {organization.name}
+                      </h3>
+                    </div>
                     {organization.award && (
                       <span className="inline-flex shrink-0 rounded-full border border-[#cae8bd]/30 bg-[#cae8bd]/12 px-3 py-1 text-[12px] font-medium text-[#cae8bd]">
                         {organization.award}
